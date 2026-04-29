@@ -1,0 +1,181 @@
+<svg width="900" height="280" viewBox="0 0 900 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Dark background gradient -->
+    <linearGradient id="bg" x1="0" y1="0" x2="900" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+
+    <!-- Animated sweep gradient -->
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#58a6ff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-1 0;2 0;-1 0" dur="4s" repeatCount="indefinite"/>
+    </linearGradient>
+
+    <!-- Glow filter for text -->
+    <filter id="glow">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Pulse filter -->
+    <filter id="pulse-glow">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Clip path for rounded corners -->
+    <clipPath id="rounded">
+      <rect width="900" height="280" rx="12" ry="12"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#rounded)">
+    <!-- Background -->
+    <rect width="900" height="280" fill="url(#bg)"/>
+
+    <!-- Sweep animation overlay -->
+    <rect width="900" height="280" fill="url(#sweep)" opacity="0.8"/>
+
+    <!-- Grid lines - horizontal -->
+    <g stroke="#21262d" stroke-width="1" opacity="0.6">
+      <line x1="0" y1="56" x2="900" y2="56"/>
+      <line x1="0" y1="112" x2="900" y2="112"/>
+      <line x1="0" y1="168" x2="900" y2="168"/>
+      <line x1="0" y1="224" x2="900" y2="224"/>
+    </g>
+
+    <!-- Grid lines - vertical -->
+    <g stroke="#21262d" stroke-width="1" opacity="0.4">
+      <line x1="100" y1="0" x2="100" y2="280"/>
+      <line x1="200" y1="0" x2="200" y2="280"/>
+      <line x1="300" y1="0" x2="300" y2="280"/>
+      <line x1="400" y1="0" x2="400" y2="280"/>
+      <line x1="500" y1="0" x2="500" y2="280"/>
+      <line x1="600" y1="0" x2="600" y2="280"/>
+      <line x1="700" y1="0" x2="700" y2="280"/>
+      <line x1="800" y1="0" x2="800" y2="280"/>
+    </g>
+
+    <!-- EKG / pulse line - left side decorative -->
+    <polyline
+      points="0,168 40,168 55,100 65,220 75,140 85,168 140,168"
+      fill="none"
+      stroke="#3fb950"
+      stroke-width="1.5"
+      opacity="0">
+      <animate attributeName="opacity" values="0;0.7;0.7;0" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- EKG / pulse line - right side decorative -->
+    <polyline
+      points="760,168 800,168 815,100 825,220 835,140 845,168 900,168"
+      fill="none"
+      stroke="#3fb950"
+      stroke-width="1.5"
+      opacity="0">
+      <animate attributeName="opacity" values="0;0.7;0.7;0" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- Terminal dots top-left -->
+    <circle cx="28" cy="28" r="6" fill="#ff5f57">
+      <animate attributeName="opacity" values="1;0.7;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="48" cy="28" r="6" fill="#ffbd2e">
+      <animate attributeName="opacity" values="1;0.7;1" dur="2s" begin="0.3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="68" cy="28" r="6" fill="#28c840">
+      <animate attributeName="opacity" values="1;0.7;1" dur="2s" begin="0.6s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Top border accent line -->
+    <rect x="0" y="0" width="900" height="2" fill="#58a6ff" opacity="0.6">
+      <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Corner accent - bottom right -->
+    <polyline points="850,280 900,280 900,230" fill="none" stroke="#58a6ff" stroke-width="1.5" opacity="0.4"/>
+    <!-- Corner accent - bottom left -->
+    <polyline points="50,280 0,280 0,230" fill="none" stroke="#58a6ff" stroke-width="1.5" opacity="0.4"/>
+
+    <!-- Main title -->
+    <text
+      x="450"
+      y="118"
+      text-anchor="middle"
+      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'SF Pro Display', monospace"
+      font-size="52"
+      font-weight="800"
+      letter-spacing="-1"
+      fill="#e6edf3"
+      filter="url(#glow)">
+      SRE Claude Skills
+    </text>
+
+    <!-- Subtitle -->
+    <text
+      x="450"
+      y="154"
+      text-anchor="middle"
+      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', monospace"
+      font-size="16"
+      font-weight="400"
+      fill="#8b949e"
+      letter-spacing="0.5">
+      Production-grade agent skills for engineers who are on-call
+    </text>
+
+    <!-- Skill pills row -->
+    <!-- incident-response pill -->
+    <rect x="76" y="186" width="158" height="26" rx="13" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+    <text x="155" y="203" text-anchor="middle" font-family="monospace" font-size="11" fill="#58a6ff">/incident-response</text>
+
+    <!-- observability pill -->
+    <rect x="244" y="186" width="120" height="26" rx="13" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+    <text x="304" y="203" text-anchor="middle" font-family="monospace" font-size="11" fill="#3fb950">/observability</text>
+
+    <!-- slo-management pill -->
+    <rect x="374" y="186" width="128" height="26" rx="13" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+    <text x="438" y="203" text-anchor="middle" font-family="monospace" font-size="11" fill="#d2a8ff">/slo-management</text>
+
+    <!-- debug-production pill -->
+    <rect x="512" y="186" width="144" height="26" rx="13" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+    <text x="584" y="203" text-anchor="middle" font-family="monospace" font-size="11" fill="#ffa657">/debug-production</text>
+
+    <!-- security-hardening pill -->
+    <rect x="666" y="186" width="158" height="26" rx="13" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+    <text x="745" y="203" text-anchor="middle" font-family="monospace" font-size="11" fill="#f85149">/security-hardening</text>
+
+    <!-- Bottom tagline -->
+    <text
+      x="450"
+      y="244"
+      text-anchor="middle"
+      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', monospace"
+      font-size="12"
+      fill="#6e7681"
+      letter-spacing="2"
+      font-weight="500">
+      INCIDENT  -  OBSERVABILITY  -  RELIABILITY  -  SECURITY
+    </text>
+
+    <!-- Animated dot cursor at end of subtitle - blinking -->
+    <rect x="720" y="140" width="8" height="16" rx="1" fill="#58a6ff">
+      <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Scanning line animation -->
+    <rect x="0" y="0" width="900" height="2" fill="#58a6ff" opacity="0">
+      <animateMotion path="M 0,0 L 0,280" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.3;0" dur="4s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+</svg>
