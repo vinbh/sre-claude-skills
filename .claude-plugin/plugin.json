@@ -1,0 +1,17 @@
+{
+  "name": "sre-claude-skills",
+  "skills": [
+    "./skills/incident/incident-response",
+    "./skills/incident/on-call",
+    "./skills/observability/observability",
+    "./skills/observability/alert-design",
+    "./skills/observability/log-analysis",
+    "./skills/observability/slo-management",
+    "./skills/reliability/debug-production",
+    "./skills/reliability/chaos-engineering",
+    "./skills/reliability/capacity-planning",
+    "./skills/reliability/toil-reduction",
+    "./skills/reliability/production-readiness",
+    "./skills/security/security-hardening"
+  ]
+}
